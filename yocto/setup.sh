@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -eo pipefail
 
 YOCTO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LAYERS_DIR="${YOCTO_DIR}/layers"
@@ -19,7 +19,11 @@ if [ ! -d "${BUILDTOOLS_DIR}" ]; then
     "${LAYERS_DIR}/openembedded-core/scripts/install-buildtools" --install-dir "${BUILDTOOLS_DIR}"
 fi
 
+set +u
 source "${YOCTO_DIR}/env.sh"
+set -u
+
+cp -f "${YOCTO_DIR}/local.conf" "${YOCTO_DIR}/build/conf/local.conf"
 
 bitbake-config-build enable-fragment core/yocto/sstate-mirror-cdn || true
 bitbake-layers add-layer "${LAYERS_DIR}/meta-mcs"
