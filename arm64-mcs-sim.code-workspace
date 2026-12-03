@@ -1,21 +1,37 @@
 {
-	"folders": [
-		{
-			"path": "."
-		}
-	],
-	"settings": {
-		"python.autoComplete.extraPaths": [
-			"${workspaceFolder}/sources/poky/bitbake/lib",
-			"${workspaceFolder}/sources/poky/meta/lib"
-		],
-		"python.analysis.extraPaths": [
-			"${workspaceFolder}/sources/poky/bitbake/lib",
-			"${workspaceFolder}/sources/poky/meta/lib"
-		],
-		"files.associations": {
-			"*.conf": "bitbake",
-			"*.inc": "bitbake"
-		}
-	}
+  "folders": [
+    {
+      "path": ".",
+    },
+  ],
+  "settings": {
+    "python.autoComplete.extraPaths": [
+      "${workspaceFolder}/yocto/layers/bitbake/lib",
+      "${workspaceFolder}/yocto/layers/openembedded-core/meta/lib",
+    ],
+    "python.analysis.extraPaths": [
+      "${workspaceFolder}/yocto/layers/bitbake/lib",
+      "${workspaceFolder}/yocto/layers/openembedded-core/meta/lib",
+    ],
+    "files.associations": {
+      "*.conf": "bitbake",
+      "*.inc": "bitbake",
+    },
+    "files.watcherExclude": {
+      "**/yocto/build/**": true,
+      "**/yocto/cache/**": true,
+      "**/yocto/layers/bitbake/**": true,
+      "**/yocto/layers/openembedded-core/**": true,
+    },
+    "search.exclude": {
+      "**/yocto/build/**": true,
+      "**/yocto/cache/**": true,
+      "**/yocto/layers/bitbake/**": true,
+      "**/yocto/layers/openembedded-core/**": true,
+    },
+    "git.ignoredRepositories": [
+      "yocto/layers/bitbake",
+      "yocto/layers/openembedded-core",
+    ],
+  },
 }

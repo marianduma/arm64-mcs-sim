@@ -1,3 +1,4 @@
 build/
 layers/*
 !layers/meta-mcs/
+cache/

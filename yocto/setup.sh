@@ -3,8 +3,9 @@ set -eo pipefail
 
 YOCTO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LAYERS_DIR="${YOCTO_DIR}/layers"
+CACHE_DIR="${YOCTO_DIR}/cache"
 
-mkdir -p "${LAYERS_DIR}"
+mkdir -p "${LAYERS_DIR}" "${CACHE_DIR}"
 
 if [ ! -d "${LAYERS_DIR}/bitbake" ]; then
     git clone -b yocto-6.0 https://git.openembedded.org/bitbake "${LAYERS_DIR}/bitbake"
@@ -16,7 +17,7 @@ fi
 
 BUILDTOOLS_DIR="${LAYERS_DIR}/openembedded-core/buildtools"
 if [ ! -d "${BUILDTOOLS_DIR}" ]; then
-    "${LAYERS_DIR}/openembedded-core/scripts/install-buildtools" --install-dir "${BUILDTOOLS_DIR}"
+    "${LAYERS_DIR}/openembedded-core/scripts/install-buildtools" -d "${BUILDTOOLS_DIR}"
 fi
 
 set +u
