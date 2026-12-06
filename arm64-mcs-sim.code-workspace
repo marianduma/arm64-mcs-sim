@@ -8,10 +8,14 @@
     "python.autoComplete.extraPaths": [
       "${workspaceFolder}/yocto/layers/bitbake/lib",
       "${workspaceFolder}/yocto/layers/openembedded-core/meta/lib",
+      "${workspaceFolder}/sources/poky/bitbake/lib",
+      "${workspaceFolder}/sources/poky/meta/lib",
     ],
     "python.analysis.extraPaths": [
       "${workspaceFolder}/yocto/layers/bitbake/lib",
       "${workspaceFolder}/yocto/layers/openembedded-core/meta/lib",
+      "${workspaceFolder}/sources/poky/bitbake/lib",
+      "${workspaceFolder}/sources/poky/meta/lib",
     ],
     "files.associations": {
       "*.conf": "bitbake",
