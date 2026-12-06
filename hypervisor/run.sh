@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+HYPERVISOR_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BUILD_DIR="${HYPERVISOR_DIR}/build"
+
+qemu-system-aarch64 -nographic\
+   -M virt,secure=on,virtualization=on,gic-version=3 \
+   -cpu cortex-a53 -smp 4 -m 4G\
+   -bios "${BUILD_DIR}/flash.bin" \
+   -device loader,file="${BUILD_DIR}/bao.bin",addr=0x50000000,force-raw=on\
+   -device virtio-net-device,netdev=net0\
+   -netdev user,id=net0,net=192.168.42.0/24,hostfwd=tcp:127.0.0.1:5555-:22\
+   -device virtio-serial-device -chardev pty,id=serial3 -device virtconsole,chardev=serial3   
