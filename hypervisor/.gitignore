@@ -1,3 +1,4 @@
 build/
 u-boot/
 arm-trusted-firmware/
+bao-hypervisor/
