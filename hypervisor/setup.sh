@@ -29,6 +29,10 @@ if [[ ! -d "${LLOADER_DIR}" ]]; then
     done
 fi
 
+rm -rf "${LLOADER_DIR}"/*.o "${BUILD_DIR}/linux.elf" "${BUILD_DIR}/linux.bin"
+rm -rf "${BAO_DIR}/build" "${BAO_DIR}/bin" "${BUILD_DIR}/bao.bin"
+
+
 make -C ${LLOADER_DIR} \
     CROSS_COMPILE="${CROSS_COMPILE}" \
     ARCH=aarch64 \

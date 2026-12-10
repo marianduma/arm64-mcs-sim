@@ -9,5 +9,6 @@ inherit core-image
 
 IMAGE_INSTALL:append = " \
     packagegroup-core-boot \
+    bao-ipc \
 "
 IMAGE_FEATURES += "empty-root-password"
