@@ -18,9 +18,11 @@ export CROSS_COMPILE="${HYPERVISOR_DIR}/../rtos/toolchain/bin/aarch64-none-elf-"
 mkdir -p "${BUILD_DIR}"
 
 # Bao Hypervisor
-git clone "${BAO_REPO}" "${BAO_DIR}" --branch v2.0.0
+if [[ ! -d "${BAO_DIR}" ]]; then
+    git clone "${BAO_REPO}" "${BAO_DIR}" --branch v2.0.0
+fi
 
-make -C bao-hypervisor -j"$(nproc)" \
+make -C ${BAO_DIR} -j"$(nproc)" \
     CROSS_COMPILE="${CROSS_COMPILE}" \
     PLATFORM=qemu-aarch64-virt \
     CONFIG_REPO="${HYPERVISOR_DIR}/config" \
@@ -28,12 +30,14 @@ make -C bao-hypervisor -j"$(nproc)" \
     CONFIG_BUILTIN=y \
     CPPFLAGS="-DFREERTOS_BIN=${HYPERVISOR_DIR}/../rtos/freertos-over-bao/build/qemu-aarch64-virt/freertos.bin"
 
-cp bao-hypervisor/bin/qemu-aarch64-virt/freertos/bao.bin build/bao.bin
+cp ${BAO_DIR}/bin/qemu-aarch64-virt/freertos/bao.bin ${BUILD_DIR}/bao.bin
 
 
 # U-Boot
-git clone "${UBOOT_REPO}" "${UBOOT_DIR}" --depth 1 \
-   --branch v2025.07
+if [[ ! -d "${UBOOT_DIR}" ]]; then
+    git clone "${UBOOT_REPO}" "${UBOOT_DIR}" --depth 1 \
+       --branch v2025.07
+fi
 
 cd "${UBOOT_DIR}"
 
@@ -49,11 +53,13 @@ cp "${UBOOT_DIR}/u-boot.bin" "${BUILD_DIR}"
 
  
 # Trusted Firmware-A
-git clone "${ATF_REPO}" "${ATF_DIR}" --branch bao/demo-next --depth 1
+if [[ ! -d "${ATF_DIR}" ]]; then
+    git clone "${ATF_REPO}" "${ATF_DIR}" --branch bao/demo-next --depth 1
+fi
 
 cd "${ATF_DIR}"
 
-make PLAT=qemu bl1 fip BL33="${BUILD_DIR}/u-boot.bin"\
+make -f$(nproc) PLAT=qemu bl1 fip BL33="${BUILD_DIR}/u-boot.bin"\
    QEMU_USE_GIC_DRIVER=QEMU_GICV3
 
 dd if="${ATF_DIR}/build/qemu/release/bl1.bin"\

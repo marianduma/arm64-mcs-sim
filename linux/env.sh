@@ -6,8 +6,8 @@ if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
     exit 1
 fi
 
-YOCTO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-LAYERS_DIR="${YOCTO_DIR}/layers"
+LINUX_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LAYERS_DIR="${LINUX_DIR}/layers"
 BUILDTOOLS_DIR="${LAYERS_DIR}/openembedded-core/buildtools"
 BUILDTOOLS_ENV="${BUILDTOOLS_DIR}/environment-setup-x86_64-pokysdk-linux"
 
@@ -17,7 +17,7 @@ if [ ! -d "${LAYERS_DIR}/openembedded-core" ]; then
     return 1
 fi
 
-source "${LAYERS_DIR}/openembedded-core/oe-init-build-env" "${YOCTO_DIR}/build"
+source "${LAYERS_DIR}/openembedded-core/oe-init-build-env" "${LINUX_DIR}/build"
 
 if [ -f "${BUILDTOOLS_ENV}" ]; then
     source "${BUILDTOOLS_ENV}"

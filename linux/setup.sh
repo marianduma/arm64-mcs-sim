@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -eo pipefail
 
-YOCTO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-LAYERS_DIR="${YOCTO_DIR}/layers"
-CACHE_DIR="${YOCTO_DIR}/cache"
+LINUX_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LAYERS_DIR="${LINUX_DIR}/layers"
+CACHE_DIR="${LINUX_DIR}/cache"
 
 mkdir -p "${LAYERS_DIR}" "${CACHE_DIR}"
 
@@ -21,10 +21,10 @@ if [ ! -d "${BUILDTOOLS_DIR}" ]; then
 fi
 
 set +u
-source "${YOCTO_DIR}/env.sh"
+source "${LINUX_DIR}/env.sh"
 set -u
 
-cp -f "${YOCTO_DIR}/local.conf" "${YOCTO_DIR}/build/conf/local.conf"
+cp -f "${LINUX_DIR}/local.conf" "${LINUX_DIR}/build/conf/local.conf"
 
 bitbake-config-build enable-fragment core/yocto/sstate-mirror-cdn || true
 bitbake-layers add-layer "${LAYERS_DIR}/meta-mcs"
