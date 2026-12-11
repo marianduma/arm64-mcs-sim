@@ -11,4 +11,5 @@ IMAGE_INSTALL:append = " \
     packagegroup-core-boot \
     bao-ipc \
 "
+# Intentional: this is a local simulation image, not a production rootfs.
 IMAGE_FEATURES += "empty-root-password"

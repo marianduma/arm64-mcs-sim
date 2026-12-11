@@ -1,41 +1,23 @@
-This README file contains information on the contents of the meta-mcs layer.
-
-Please see the corresponding sections below for details.
-
-Dependencies
-============
-
-  URI: <first dependency>
-  branch: <branch name>
-
-  URI: <second dependency>
-  branch: <branch name>
-
-  .
-  .
-  .
-
-Patches
-=======
-
-Please submit any patches against the meta-mcs layer to the xxxx mailing list (xxxx@zzzz.org)
-and cc: the maintainer:
-
-Maintainer: XXX YYYYYY <xxx.yyyyyy@zzzzz.com>
-
-Table of Contents
-=================
-
-  I. Adding the meta-mcs layer to your build
- II. Misc
-
-
-I. Adding the meta-mcs layer to your build
-=================================================
-
-Run 'bitbake-layers add-layer meta-mcs'
-
-II. Misc
+meta-mcs
 ========
 
---- replace with specific information about the meta-mcs layer ---
+Custom Yocto layer for arm64-mcs-sim.
+
+Contents
+--------
+
+- `conf/distro/mcs-linux.conf` — the `mcs-linux` distro (systemd/glibc, minimal
+  feature set, initramfs image bundle).
+- `recipes-core/images/mcs-image.bb` — `mcs-image`: minimal initramfs image,
+  includes the `bao-ipc` kernel module.
+- `recipes-kernel/bao-ipc/bao-ipc.bb` — Bao IPC shared-memory kernel module,
+  fetched from bao-project/bao-linux-drivers and pinned via SRCREV.
+
+Usage
+-----
+
+The layer is added automatically by `linux/setup.sh` (equivalent to
+`bitbake-layers add-layer meta-mcs`). Build the image with `linux/build.sh`
+or `make linux-build` from the repository root.
+
+Dependencies: openembedded-core (`core`), Yocto series `wrynose`.

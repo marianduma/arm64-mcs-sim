@@ -5,25 +5,41 @@ RTOS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TARGET_DIR="${RTOS_DIR}/freertos-over-bao"
 TOOLCHAIN_DIR="${RTOS_DIR}/toolchain"
 
-PLATFORM=qemu-aarch64-virt
+# Override with e.g. RTOS_PLATFORM=qemu-riscv64-virt ./setup.sh
+PLATFORM="${RTOS_PLATFORM:-qemu-aarch64-virt}"
 RTOS_REPO="https://github.com/bao-project/freertos-over-bao.git"
+RTOS_BRANCH="demo"
+# Pin the demo branch to a known commit so the guest build is reproducible.
+RTOS_COMMIT="a4787e224ac20ab2fc4601d1a7f6bbe7ada84b9b"
 TOOLCHAIN_URL="https://armkeil.blob.core.windows.net/developer/Files/downloads/gnu/14.2.rel1/binrel/arm-gnu-toolchain-14.2.rel1-x86_64-aarch64-none-elf.tar.xz"
+TOOLCHAIN_SHA256="eb54c4727440d03199a6af9a6d021e77f45410cad39effce4e5a1c10a88b7f04"
 CROSS_COMPILE="${TOOLCHAIN_DIR}/bin/aarch64-none-elf-"
 FREERTOS_PARAMS="STD_ADDR_SPACE=y"
 
 if [ ! -d "${TARGET_DIR}" ]; then
-    git clone --recursive --shallow-submodules\
-    "${RTOS_REPO}" \
-    "${TARGET_DIR}" --branch demo
+    git clone --recursive --shallow-submodules \
+        --branch "${RTOS_BRANCH}" --depth 1 "${RTOS_REPO}" "${TARGET_DIR}"
 fi
+# Pin to RTOS_COMMIT even if the demo branch has moved on.
+git -C "${TARGET_DIR}" fetch --depth 1 origin "${RTOS_COMMIT}"
+git -C "${TARGET_DIR}" checkout -q "${RTOS_COMMIT}"
 
 if [ ! -x "${CROSS_COMPILE}gcc" ]; then
+    # Download and verify into temp locations first, so a failed download
+    # never destroys an existing working toolchain.
+    tmp_tarball="$(mktemp --suffix=.tar.xz)"
+    tmp_dir="$(mktemp -d)"
+    trap 'rm -rf "${tmp_dir}" "${tmp_tarball}"' EXIT
+    wget -q --show-progress -O "${tmp_tarball}" "${TOOLCHAIN_URL}"
+    echo "${TOOLCHAIN_SHA256}  ${tmp_tarball}" | sha256sum -c - >/dev/null
+    tar -Jxf "${tmp_tarball}" --strip-components=1 -C "${tmp_dir}"
     rm -rf "${TOOLCHAIN_DIR}"
-    mkdir -p "${TOOLCHAIN_DIR}"
-    wget -q --show-progress -O- "${TOOLCHAIN_URL}" | tar -Jxf - --strip-components=1 -C "${TOOLCHAIN_DIR}"
+    mv "${tmp_dir}" "${TOOLCHAIN_DIR}"
+    rm -f "${tmp_tarball}"
+    trap - EXIT
 fi
 
-make -C "${TARGET_DIR}" -j$(nproc) \
+make -C "${TARGET_DIR}" -j"$(nproc)" \
         PLATFORM="${PLATFORM}" \
         "${FREERTOS_PARAMS}" \
         CROSS_COMPILE="${CROSS_COMPILE}"

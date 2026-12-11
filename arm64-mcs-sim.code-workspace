@@ -1,21 +1,17 @@
 {
   "folders": [
     {
-      "path": ".",
-    },
+      "path": "."
+    }
   ],
   "settings": {
     "python.autoComplete.extraPaths": [
       "${workspaceFolder}/linux/layers/bitbake/lib",
-      "${workspaceFolder}/linux/layers/openembedded-core/meta/lib",
-      "${workspaceFolder}/sources/poky/bitbake/lib",
-      "${workspaceFolder}/sources/poky/meta/lib"
+      "${workspaceFolder}/linux/layers/openembedded-core/meta/lib"
     ],
     "python.analysis.extraPaths": [
       "${workspaceFolder}/linux/layers/bitbake/lib",
-      "${workspaceFolder}/linux/layers/openembedded-core/meta/lib",
-      "${workspaceFolder}/sources/poky/bitbake/lib",
-      "${workspaceFolder}/sources/poky/meta/lib"
+      "${workspaceFolder}/linux/layers/openembedded-core/meta/lib"
     ],
     "files.associations": {
       "*.conf": "bitbake",
@@ -26,16 +22,32 @@
       "**/linux/cache/**": true,
       "**/linux/layers/bitbake/**": true,
       "**/linux/layers/openembedded-core/**": true,
+      "**/rtos/freertos-over-bao/**": true,
+      "**/rtos/toolchain/**": true,
+      "**/hypervisor/bao-hypervisor/**": true,
+      "**/hypervisor/u-boot/**": true,
+      "**/hypervisor/arm-trusted-firmware/**": true,
+      "**/hypervisor/build/**": true
     },
     "search.exclude": {
       "**/linux/build/**": true,
       "**/linux/cache/**": true,
       "**/linux/layers/bitbake/**": true,
       "**/linux/layers/openembedded-core/**": true,
+      "**/rtos/freertos-over-bao/**": true,
+      "**/rtos/toolchain/**": true,
+      "**/hypervisor/bao-hypervisor/**": true,
+      "**/hypervisor/u-boot/**": true,
+      "**/hypervisor/arm-trusted-firmware/**": true,
+      "**/hypervisor/build/**": true
     },
     "git.ignoredRepositories": [
       "linux/layers/bitbake",
       "linux/layers/openembedded-core",
-    ],
-  },
+      "rtos/freertos-over-bao",
+      "hypervisor/bao-hypervisor",
+      "hypervisor/u-boot",
+      "hypervisor/arm-trusted-firmware"
+    ]
+  }
 }
